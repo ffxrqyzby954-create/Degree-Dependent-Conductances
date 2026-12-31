@@ -1,0 +1,139 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.12in,top=1.12in,bottom=1.11in,headheight=16pt,headsep=19pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype,xcolor,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{25,53,81}
+\definecolor{link}{RGB}{18,82,116}
+\hypersetup{colorlinks=true,urlcolor=link,citecolor=link,linkcolor=link,
+  pdfauthor={Zhoudingn Liu},pdftitle={Faster walks on Galton-Watson trees with degree-dependent conductances},pdfsubject={Preliminary Research Draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Speed on Galton--Watson trees}
+\fancyhead[R]{\small Zhoudingn Liu}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\law}{\mathcal L}
+\newcommand{\N}{\mathbb N}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\raggedbottom
+\frenchspacing
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0.15em}
+\setlength{\emergencystretch}{1.7em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{ink}\textsc{Preliminary Research Draft}}\par
+\vspace{9pt}
+{\fontsize{19}{23}\selectfont\bfseries\color{ink} Faster walks on Galton--Watson trees\\with degree-dependent conductances\par}
+\vspace{8pt}
+{\large Zhoudingn Liu}\par
+\vspace{3pt}
+{\small 31 December 2026}
+\end{center}
+\vspace{1pt}
+\begin{abstract}
+On a Galton--Watson tree, a walk that chooses edges in proportion to their conductances can travel faster than simple random walk. We prove this for every nonconstant offspring law without leaves and with finite mean greater than one. It suffices to raise the conductance by an arbitrarily small amount on edges joining two vertices of sufficiently high degree. As the offspring law and the contrast vary, the gain in speed has supremum one. This answers the first question in Section 6 of Gantert, M\"uller, Popov and Vachkovskaia.
+\end{abstract}
+
+\section{Comparison of the two speeds}
+
+Let $p$ be an offspring law on $\{1,2,\ldots\}$ with mean in $(1,\infty)$. The index of a vertex is its degree minus one. Given the tree, assign independent positive conductances to its edges, with a law depending only on the unordered pair of endpoint indices. From $x$ the walk chooses $y\sim x$ with probability proportional to the conductance of $xy$. Its speed $v$ is the almost sure limiting distance from the root per step. Write $v_0$ for the speed with all conductances equal to one.
+
+Gantert, M\"uller, Popov and Vachkovskaia \cite[Theorem 4.4]{G} proved $v<v_0$ when the conditional means are the same and the conductance is nonconstant. They asked whether the comparison extends to different finite means with finite overall mean. The distinction between these assumptions matters even very close to the constant environment.
+
+\begin{theorem}\label{thm:main}
+Suppose $K$ has law $p$ and $r$ is an integer with $0<\PP(K\ge r)<1$. Give an edge of indices $k,l$ the conductance
+\[
+       c_t(k,l)=1+t\ind_{\{k\ge r,\ l\ge r\}} .
+\]
+Then $v'(0)>0$. In particular, $v(t)>v_0$ for all sufficiently small $t>0$. Every nonconstant $p$ admits such a threshold.
+\end{theorem}
+
+\begin{theorem}\label{thm:max}
+For each $0<\delta<1$ there is a two-point offspring law and a choice of two positive conductances for which $v_0<\delta$ and $v>1-\delta$. Both inequalities can also hold with nondegenerate continuous conductance laws for every index pair. Thus $\sup(v-v_0)=1$ and the speed ratio is unbounded.
+\end{theorem}
+
+\section{The share of one branch}
+
+We recall the augmented-tree formula of \cite[Theorems 4.1 and 4.4]{G}. Join the roots $o,w$ of two independent ordinary Galton--Watson trees by a distinguished edge of conductance $\xi$. Their indices $K,L$ are independent with law $p$. Write $F$ for the effective conductance from $o$ to infinity through the branch starting with $ow$, divided by the total effective conductance from $o$. All conductances used below are bounded above and away from zero. The effective conductances to infinity in the two half-trees are finite and positive almost surely by transience and comparison with unit conductances. For $\gamma=\E\xi$ the formula reads
+\begin{equation}\label{eq:speed}
+ v=1-\frac{2\E[\xi F]}{\gamma},\qquad
+ v_0=1-2\E\frac1{K+1}.
+\end{equation}
+Conditional on $K=k$, the $k+1$ branches at $o$ are exchangeable. Their shares sum to one, so in every environment law under consideration
+\begin{equation}\label{eq:share}
+      \E[F\mid K]=\frac1{K+1},\qquad
+      v-v_0=-\frac{2}{\gamma}\Cov(\xi,F).
+\end{equation}
+In particular, variation of the law of $F$ leaves its mean unchanged.
+
+\begin{proof}[Proof of Theorem \ref{thm:main}]
+Set $H=\ind_{\{K,L\ge r\}}$ and let $F_t$ be the share for $c_t$. Couple all environments on the same tree. For $|t|<1$, each branch conductance, and also the total conductance, lies between $1-|t|$ and $1+|t|$ times its value at zero. This follows by monotonicity and homogeneity of effective conductance, first with a wired finite boundary and then in the limit. Thus $F_t\to F_0$ almost surely. Since $0\le F_t\le1$, \eqref{eq:share} gives
+\[
+ \frac{v(t)-v_0}{t}
+   =-\frac{2\Cov(H,F_t)}{1+t\E H}
+   \longrightarrow -2\Cov(H,F_0).
+\]
+To determine the sign, let $A,B$ be the two effective conductances to infinity after removing $ow$ at $t=0$, measured from $o,w$, respectively. The series law gives $F_0=B/(A+B+AB)$. Reversing the edge exchanges $A$ and $B$ and preserves $H$. Consequently
+\begin{equation}\label{eq:sym}
+ 2\Cov(H,F_0)=\Cov\left(H,\frac{A+B}{A+B+AB}\right).
+\end{equation}
+The fraction on the right decreases strictly in each positive argument. Given $K=k$, $A$ is a sum of $k$ independent and identically distributed strictly positive branch conductances. Their law is independent of $k$ since the environment here is constant. The same description holds independently for $B$ given $L$.
+
+Conditioning on $H=1$ replaces both counts by independent copies of $K$ conditioned to be at least $r$. Couple each count to its original value by a common uniform quantile. Neither count decreases and there is positive probability of a strict increase. Using the same branch sums in this coupling shows that the conditional mean of the fraction in \eqref{eq:sym} is strictly smaller than its unconditional mean. This proves the strict sign.
+\end{proof}
+
+\clearpage
+\section{Large contrasts}
+
+\begin{proof}[Proof of Theorem \ref{thm:max}]
+Give $K$ the values $1$ and $m\ge2$ with probabilities $1-u$ and $u$. Put conductance one on edges of type $(m,m)$ and $\eps\in(0,1)$ elsewhere. The event of a large conductance at the distinguished edge is contained in $\{K=m\}$. By \eqref{eq:share},
+\[
+  \gamma\ge u^2,\qquad
+  \E[\xi F]\le \E[F\ind_{\{K=m\}}]+\eps
+       =\frac{u}{m+1}+\eps .
+\]
+In particular,
+\begin{equation}\label{eq:bound}
+  v\ge 1-\frac{2}{u(m+1)}-\frac{2\eps}{u^2},
+  \qquad v_0=u\,\frac{m-1}{m+1}.
+\end{equation}
+Take $0<u<\delta$, then $m$ large enough to make the first error less than $\delta/2$, then $\eps$ small enough to make the second error less than $\delta/2$.
+
+For the continuous version take independent uniforms on $[1/2,1]$ for type $(m,m)$ and $[\eps/2,\eps]$ for the other types. The numerator estimate is unchanged and $\gamma\ge u^2/2$. Doubling the errors in \eqref{eq:bound} leaves the same choice procedure available. The speed is at most one by the step length, and $v_0>0$. The two extremal assertions follow by letting $\delta$ tend to zero.
+\end{proof}
+
+For a concrete example take $u=1/2$, $m=100$ and $\eps=10^{-3}$. Then $v\ge 1-4/101-8/1000>0.95$, whereas $v_0=99/202<0.50$. The bound holds at a strictly positive value of the smaller conductance. Questions about continuity when an i.i.d.\ conductance law approaches a law with mass at zero, studied in \cite{GN}, concern a different limit.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{G} N. Gantert, S. M\"uller, S. Popov and M. Vachkovskaia.
+Random walks on Galton--Watson trees with random conductances.
+\emph{Stochastic Process. Appl.} \textbf{122} (2012), 1652--1671.
+\doi{10.1016/j.spa.2012.01.004}.
+\bibitem{GN} T. Glatzel and J. Nagel.
+The speed of random walk on Galton--Watson trees with vanishing conductances.
+\arx{2011.10519}.
+\end{thebibliography}
+\end{document}
